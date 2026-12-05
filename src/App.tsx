@@ -3,7 +3,6 @@ import { BrowserRouter, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AppRoutes } from './routes';
 import { Login } from './pages/Login';
-import { ResetPassword } from './pages/ResetPassword';
 import { Toaster } from 'react-hot-toast';
 import axios from 'axios';
 import { useMsal } from "@azure/msal-react";
@@ -35,7 +34,6 @@ function AppContent() {
 
   const location = useLocation();
   const isStatusPage = location.pathname.startsWith('/status');
-  const isResetPasswordPage = location.pathname.startsWith('/reset-password');
 
   // Effect to check and fetch user info if needed
   useEffect(() => {
@@ -104,14 +102,6 @@ function AppContent() {
     return (
       <div className={theme !== 'light' ? theme : ''}>
         <AppRoutes />
-      </div>
-    );
-  }
-
-  if (isResetPasswordPage) {
-    return (
-      <div className={theme !== 'light' ? theme : ''}>
-        <ResetPassword />
       </div>
     );
   }
